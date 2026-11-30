@@ -1,7 +1,11 @@
 import projectsData from "./projects-data.js?v=supplypulse-1";
 import techStackData from "./tech-stack-data.js?v=toolkit-3";
+import PixelCard from "./PixelCard.js?v=pixel-settings-1";
 
 const Projects = {
+  components: {
+    PixelCard
+  },
   data() {
     const categories = [...new Set(techStackData.map(tool => tool.category))];
     return {
@@ -82,87 +86,30 @@ const Projects = {
           <p class="tab-description-text">{{ tabDescription }}</p>
         </div>
 
+        <!-- Project Cards with Interactive PixelCard Canvas Effect -->
         <div class="project-cards-container" id="projectsCardContainer">
-          <div
+          <pixel-card
             v-for="p in filteredProjects"
             :key="p.title"
-            class="project-card"
-            :class="{ 'volunteer-project-card': p.category === 'volunteer' }"
-          >
-            <div class="project-image">
-              <img :src="p.img" :alt="p.title" loading="lazy">
-            </div>
-            <div class="project-text">
-              <div v-if="p.org" class="project-org-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/>
-                </svg>
-                <span>{{ p.org }}</span>
-              </div>
-              <div class="project-title">
-                <p>{{ p.title }}</p>
-              </div>
-              <div class="project-description">
-                <p>{{ p.description }}</p>
-              </div>
-
-              <!-- Special Feature Highlight -->
-              <div v-if="p.highlight" class="project-highlight-box">
-                <div class="highlight-title">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-stars" viewBox="0 0 16 16">
-                    <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A2.17 2.17 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A2.17 2.17 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A2.17 2.17 0 0 0 3.407 2.31z"/>
-                  </svg>
-                  <span>Special Feature</span>
-                </div>
-                <p class="highlight-text">{{ p.highlight }}</p>
-              </div>
-
-              <ul class="academic-tags project-tags">
-                <li v-for="t in p.tech" :key="t" class="academic-tag">{{ t }}</li>
-              </ul>
-
-              <div class="project-actions">
-                <a
-                  v-if="p.isExternal"
-                  :href="p.link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="view-details external-link"
-                >
-                  <span>Visit Live Site</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-box-arrow-up-right" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/>
-                    <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/>
-                  </svg>
-                </a>
-                <a
-                  v-else
-                  :href="p.link"
-                  class="view-details"
-                >
-                  <span>View Details</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi-bi-arrow-right" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-                  </svg>
-                </a>
-
-                <a
-                  v-if="p.backupLink"
-                  :href="p.backupLink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-backup-btn"
-                  title="Alternative backup mirror link"
-                >
-                  <span>Mirror</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"/>
-                    <path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
+            :project="p"
+            :colors="['#073c71', '#316091', '#3d7ecd']"
+            glow-color="#3d7ecd"
+            shape="square"
+            origin="center"
+            :gap="5"
+            :pixel-size="2.1"
+            :speed="17"
+            :reveal-duration="600"
+            :spotlight="0.5"
+            :glow="0.5"
+            :opacity="0.35"
+            :fade="0.7"
+            trigger="hover"
+            :radius="35"
+            click-pulse
+            intro
+            theme="dark"
+          ></pixel-card>
         </div>
       </div>
 
