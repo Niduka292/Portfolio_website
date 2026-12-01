@@ -51,6 +51,7 @@ const projectsData = [
     description: "An e-commerce platform for a honey & herbal plant shop with order tracking and admin dashboards.",
     img: "./assets/hivebliss.png",
     link: "/projects/hivebliss.html",
+    liveLink: "https://www.hivebliss.lk/",
     tech: ["MongoDB", "Express", "React", "Node.js", "Cloudinary"],
     category: "personal"
   },
@@ -59,6 +60,7 @@ const projectsData = [
     description: "Microservices-based freelance task marketplace built with Spring Boot, Next.js, Docker, Kubernetes, Kong, Redis and Jenkins.",
     img: "./assets/taskbridge.png",
     link: "/projects/taskbridge.html",
+    liveLink: "https://task-bridge-one.vercel.app/",
     tech: ["Spring Boot", "Next.js", "Docker", "Kubernetes", "Kong", "Redis", "Jenkins"],
     category: "personal"
   },
@@ -67,6 +69,7 @@ const projectsData = [
     description: "A modern email client that integrates functionalities like AI summarization and powerful full-text search.",
     img: "./assets/email-application.png",
     link: "/projects/email-application.html",
+    liveLink: "https://email-service-frontend-rho.vercel.app/",
     tech: ["React", "Spring Boot", "PostgreSQL", "Gemini API", "JWT"],
     category: "personal"
   },

@@ -560,7 +560,8 @@ h1{
 }
 .project-actions .view-details{
   margin-top:0;
-  padding-top:0
+  padding-top:0;
+  align-self:center
 }
 .view-details:hover{
   color:#a4d1ff
