@@ -17,10 +17,10 @@ export default {
                 </div>
                 <ul class="academic-tags">
                     <li class="academic-tag">Object Oriented Programming</li>
-                    <li class="academic-tag">Database Management</li>
-                    <li class="academic-tag">Data Structures and Algorithms</li>
-                    <li class="academic-tag">Machine Learning</li>
                     <li class="academic-tag">Software Engineering</li>
+                    <li class="academic-tag">Database Management</li>
+                    <li class="academic-tag">Machine Learning</li>
+                    <li class="academic-tag">Data Structures and Algorithms</li>
                     <li class="academic-tag">Data Analysis with R</li>
                     <li class="academic-tag">Linear Algebra</li>
                     <li class="academic-tag">Calculus</li>
