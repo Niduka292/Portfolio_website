@@ -160,20 +160,53 @@
 }
 .introduction-card p { margin: 0; font-size: 17px; line-height: 1.9; }
 .academic-grid { display: grid; gap: 22px; margin-top: 32px; }
-.academic-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.academic-heading h3 { margin: 0; font-size: 22px; line-height: 1.4; }
-.academic-period { color: #79baff; font-size: 14px; white-space: nowrap; }
-.academic-institution { color: #a9c9ec; margin: 12px 0 20px; }
-.academic-header { display: flex; align-items: flex-start; gap: 20px; }
+.academic-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
+.academic-logo-box {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(161, 197, 240, 0.2);
+  background: #090d14;
+  padding: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.academic-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+.academic-logo-box--school {
+  padding: 0;
+  background: #0b1123;
+}
+.academic-logo-box--school .academic-logo {
+  object-fit: cover;
+  transform: scale(1.22);
+}
 .academic-info { flex: 1; min-width: 0; }
-.academic-logo { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
+.academic-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.academic-heading h3 { margin: 0; font-size: 22px; line-height: 1.35; }
+.academic-period { color: #79baff; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.academic-institution { color: #a9c9ec; margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
 .academic-details { margin: 0; line-height: 1.85; font-size: 15px; }
 @media (max-width: 700px) {
+  #academic { padding-inline: 16px; }
   .about-me > .hero-profile { width: min(100%, 280px); }
-  .introduction-card, .academic-card { padding: 24px; }
-  .academic-heading { flex-direction: column; gap: 8px; }
-  .academic-heading h3 { font-size: 20px; }
+  .introduction-card { padding: 22px; }
   .introduction-card p { font-size: 16px; }
+  .academic-grid { gap: 16px; margin-top: 22px; }
+  .academic-card { padding: 18px; border-radius: 14px; }
+  .academic-header { gap: 14px; margin-bottom: 15px; align-items: flex-start; }
+  .academic-logo-box { width: 52px; height: 52px; border-radius: 10px; padding: 5px; }
+  .academic-logo-box--school { padding: 0; }
+  .academic-info { display: flex; flex-direction: column; }
+  .academic-heading { display: contents; }
+  .academic-heading h3 { order: 1; font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+  .academic-institution { order: 2; font-size: 13.5px; line-height: 1.45; margin: 0 0 5px; }
+  .academic-period { order: 3; font-size: 12.5px; line-height: 1.4; }
+  .academic-card .academic-tags { gap: 7px; }
+  .academic-card .academic-tag { padding: 5px 11px; font-size: 12px; line-height: 1.4; }
 }
 body {
   background-color: #08090b;
