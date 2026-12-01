@@ -12,7 +12,34 @@
 }
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:100px
+  scroll-padding-top:100px;
+  scrollbar-width: thin;
+  scrollbar-color: #278ef5 #08090b;
+}
+
+/* Custom Cyber-Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #08090b;
+  border-left: 1px solid rgba(161, 197, 240, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1b4975, #278ef5, #38bdf8);
+  border-radius: 999px;
+  border: 2px solid #08090b;
+  background-clip: padding-box;
+  box-shadow: 0 0 10px rgba(39, 142, 245, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #38bdf8, #7dd3fc);
+  border: 1.5px solid #08090b;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+}
+::-webkit-scrollbar-corner {
+  background: #08090b;
 }
 body{
   margin:0;
@@ -378,42 +405,15 @@ h1{
 }
 .project-card{
   position: relative;
-  isolation: isolate;
   outline: none;
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:var(--pixel-card-radius, 24px);
+  border-radius:24px;
   overflow:hidden;
   display:flex;
   flex-direction:column;
   transition:transform .25s,border-color .25s,box-shadow .25s;
   animation: projectCardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.pixel-card-canvas {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  display: block;
-  border-radius: inherit;
-}
-.project-card > :not(.pixel-card-canvas):not(.pixel-card-rim) {
-  position: relative;
-  z-index: 1;
-}
-.pixel-card-rim {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  transition: box-shadow 260ms ease;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.project-card[data-active] .pixel-card-rim {
-  box-shadow: inset 0 0 0 1px rgba(77, 163, 251, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 @keyframes projectCardFadeIn {
   from {
@@ -975,5 +975,130 @@ input::placeholder,textarea::placeholder{
   .toggle-badge {
     padding: 1px 5px;
     font-size: 10px;
+  }
+}
+
+/* Themed Cyber-Blue Arrow Cursor */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2.2 2.2L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='%230b192e'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L2.2 2.2Z' fill='%231b4d89'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='none' stroke='%2338bdf8' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  [role="tab"],
+  .toggle-switch-btn,
+  .nav-menu-btn,
+  .a-button-projects,
+  .a-button-contact,
+  .a-button-cv,
+  .tech-stack-component {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2.2 2.2L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='%232563eb'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L2.2 2.2Z' fill='%2338bdf8'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='none' stroke='%23e0f2fe' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
+  }
+
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active [role="tab"],
+  body.custom-cursor-active .project-card,
+  body.custom-cursor-active .toggle-switch-btn,
+  body.custom-cursor-active .nav-menu-btn,
+  body.custom-cursor-active .a-button-projects,
+  body.custom-cursor-active .a-button-contact,
+  body.custom-cursor-active .a-button-cv,
+  body.custom-cursor-active .tech-stack-component {
+    cursor: none !important;
+  }
+
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea {
+    cursor: text !important;
+  }
+
+  .custom-cursor-arrow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    margin-left: -2px;
+    margin-top: -2px;
+    pointer-events: none;
+    z-index: 999999;
+    will-change: transform, opacity;
+    transition: opacity 0.18s ease;
+  }
+
+  .custom-cursor-arrow svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    transform-origin: 2px 2px;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.42));
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
+  }
+
+  .custom-cursor-arrow .cursor-facet-dark {
+    fill: #0b192e;
+    transition: fill 0.18s ease;
+  }
+
+  .custom-cursor-arrow .cursor-facet-light {
+    fill: #1b4d89;
+    transition: fill 0.18s ease;
+  }
+
+  .custom-cursor-arrow .cursor-spine {
+    stroke: rgba(125, 211, 252, 0.45);
+    transition: stroke 0.18s ease;
+  }
+
+  .custom-cursor-arrow .cursor-rim {
+    stroke: #38bdf8;
+    transition: stroke 0.18s ease;
+  }
+
+  /* Interactive Hover State */
+  body.cursor-hover .custom-cursor-arrow svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.75));
+  }
+
+  body.cursor-hover .custom-cursor-arrow .cursor-facet-dark {
+    fill: #1d64d8;
+  }
+
+  body.cursor-hover .custom-cursor-arrow .cursor-facet-light {
+    fill: #38bdf8;
+  }
+
+  body.cursor-hover .custom-cursor-arrow .cursor-spine {
+    stroke: rgba(224, 242, 254, 0.75);
+  }
+
+  body.cursor-hover .custom-cursor-arrow .cursor-rim {
+    stroke: #e0f2fe;
+  }
+
+  /* Click / Mouse Down State */
+  body.cursor-down .custom-cursor-arrow svg {
+    transform: scale(0.9);
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+  }
+
+  /* Hide custom arrow while editing text fields */
+  body.cursor-text .custom-cursor-arrow,
+  .custom-cursor-hidden {
+    opacity: 0 !important;
+  }
+}
+
+/* Strictly hide on touch/mobile devices */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-arrow {
+    display: none !important;
   }
 }

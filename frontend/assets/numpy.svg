@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Top 4 isometric diamonds -->
+  <polygon fill="#4DABCF" points="64,10 86,21 64,32 42,21"/>
+  <polygon fill="#4DABCF" points="90,23 112,34 90,45 68,34"/>
+  <polygon fill="#4DABCF" points="38,23 60,34 38,45 16,34"/>
+  <polygon fill="#4DABCF" points="64,36 86,47 64,58 42,47"/>
+  <!-- Left faces -->
+  <polygon fill="#4D77CF" points="14,39 36,50 36,75 14,64"/>
+  <polygon fill="#4D77CF" points="40,52 62,63 62,88 40,77"/>
+  <polygon fill="#4D77CF" points="14,69 36,80 36,105 14,94"/>
+  <polygon fill="#4D77CF" points="40,82 62,93 62,118 40,107"/>
+  <!-- Right faces with stylized N accent -->
+  <polygon fill="#3B62B8" points="114,39 92,50 92,75 114,64"/>
+  <polygon fill="#3B62B8" points="88,52 66,63 66,88 88,77"/>
+  <polygon fill="#3B62B8" points="114,69 92,80 92,105 114,94"/>
+  <polygon fill="#3B62B8" points="88,82 66,93 66,118 88,107"/>
+</svg>

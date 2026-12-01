@@ -7,6 +7,33 @@
 
 html{
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #278ef5 #08090b;
+}
+
+/* Custom Cyber-Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #08090b;
+  border-left: 1px solid rgba(161, 197, 240, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1b4975, #278ef5, #38bdf8);
+  border-radius: 999px;
+  border: 2px solid #08090b;
+  background-clip: padding-box;
+  box-shadow: 0 0 10px rgba(39, 142, 245, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb, #38bdf8, #7dd3fc);
+  border: 1.5px solid #08090b;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+}
+::-webkit-scrollbar-corner {
+  background: #08090b;
 }
 body {
   background-color: rgb(0, 9, 21);
@@ -494,3 +521,77 @@ a:focus-visible{outline:2px solid #278ef5;outline-offset:5px}
 @media(max-width:1024px){.project-section-1{flex-direction:column}.project-image-section{margin:24px 0 0;padding:0;max-width:480px}.main-project-image{display:block}.section-text-container{max-width:none}}
 @media(max-width:480px){.features-grid,.tech-stack-list{grid-template-columns:minmax(0,1fr)}.project-title{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;transform:none!important}}
+
+/* Themed Cyber-Blue Arrow Cursor */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2.2 2.2L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='%230b192e'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L2.2 2.2Z' fill='%231b4d89'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='none' stroke='%2338bdf8' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+  }
+
+  a,
+  button,
+  .back-button,
+  .project-link-btn {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 28 28'%3E%3Cpath d='M2.2 2.2L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='%232563eb'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L2.2 2.2Z' fill='%2338bdf8'/%3E%3Cpath d='M2.2 2.2L22.5 11.4L13.2 14.1L9.6 23.2L2.2 2.2Z' fill='none' stroke='%23e0f2fe' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
+  }
+
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active .back-button,
+  body.custom-cursor-active .project-link-btn {
+    cursor: none !important;
+  }
+
+  .custom-cursor-arrow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    margin-left: -2px;
+    margin-top: -2px;
+    pointer-events: none;
+    z-index: 999999;
+    will-change: transform, opacity;
+    transition: opacity 0.18s ease;
+  }
+
+  .custom-cursor-arrow svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    transform-origin: 2px 2px;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.42));
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
+  }
+
+  .custom-cursor-arrow .cursor-facet-dark { fill: #0b192e; transition: fill 0.18s ease; }
+  .custom-cursor-arrow .cursor-facet-light { fill: #1b4d89; transition: fill 0.18s ease; }
+  .custom-cursor-arrow .cursor-spine { stroke: rgba(125, 211, 252, 0.45); transition: stroke 0.18s ease; }
+  .custom-cursor-arrow .cursor-rim { stroke: #38bdf8; transition: stroke 0.18s ease; }
+
+  body.cursor-hover .custom-cursor-arrow svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.75));
+  }
+  body.cursor-hover .custom-cursor-arrow .cursor-facet-dark { fill: #1d64d8; }
+  body.cursor-hover .custom-cursor-arrow .cursor-facet-light { fill: #38bdf8; }
+  body.cursor-hover .custom-cursor-arrow .cursor-spine { stroke: rgba(224, 242, 254, 0.75); }
+  body.cursor-hover .custom-cursor-arrow .cursor-rim { stroke: #e0f2fe; }
+
+  body.cursor-down .custom-cursor-arrow svg {
+    transform: scale(0.9);
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.9));
+  }
+
+  .custom-cursor-hidden {
+    opacity: 0 !important;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-arrow {
+    display: none !important;
+  }
+}

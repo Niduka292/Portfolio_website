@@ -1,11 +1,12 @@
-import Academic from "./components/Academic.js?v=portfolio-10"
+import Academic from "./components/Academic.js?v=clean-cards-1"
 import Header from "./components/Header.js?v=portfolio-9"
 import Footer from "./components/Footer.js"
-import Contact from "./components/Contact.js?v=gmail-1"
-import About from "./components/About.js?v=portfolio-5"
-import Projects from "./components/Projects.js?v=pixel-settings-1"
-import Volunteer from "./components/Volunteer.js?v=volunteer-details-2"
-import Certifications from "./components/Certifications.js?v=portfolio-5"
+import Contact from "./components/Contact.js?v=clean-cards-1"
+import About from "./components/About.js?v=clean-cards-1"
+import Projects from "./components/Projects.js?v=clean-cards-1"
+import Volunteer from "./components/Volunteer.js?v=clean-cards-1"
+import Certifications from "./components/Certifications.js?v=clean-cards-1"
+import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";
 import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
 
 const PortfolioApp = {
@@ -37,6 +38,7 @@ const PortfolioApp = {
         </div>
     `,
     mounted() {
+        this.cleanupCursor = initCustomCursor();
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         this.revealObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
@@ -48,7 +50,10 @@ const PortfolioApp = {
         }, {threshold: 0.08});
         document.querySelectorAll('main > section, .project-card, .tech-stack').forEach(el => this.revealObserver.observe(el));
     },
-    beforeUnmount() { this.revealObserver?.disconnect(); },
+    beforeUnmount() {
+        this.revealObserver?.disconnect();
+        this.cleanupCursor?.();
+    },
     methods:{
         scrollToSection(id){
             document.getElementById(id).scrollIntoView({behavior:"smooth"});
