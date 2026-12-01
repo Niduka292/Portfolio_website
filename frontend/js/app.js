@@ -3,7 +3,7 @@ import Header from "./components/Header.js?v=portfolio-9"
 import Footer from "./components/Footer.js"
 import Contact from "./components/Contact.js?v=clean-cards-1"
 import About from "./components/About.js?v=clean-cards-1"
-import Projects from "./components/Projects.js?v=live-links-4"
+import Projects from "./components/Projects.js?v=arch-glimpse-3"
 import Volunteer from "./components/Volunteer.js?v=volunteer-codexia-1"
 import Certifications from "./components/Certifications.js?v=clean-cards-1"
 import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";

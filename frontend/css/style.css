@@ -509,6 +509,60 @@ h1{
   color: #bed3ec;
   margin: 0;
 }
+.project-image.project-image--arch {
+  padding: 12px 14px;
+  background-color: #090e17;
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(39, 142, 245, 0.14), transparent 55%),
+    radial-gradient(circle, rgba(130, 170, 220, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px;
+}
+.project-arch-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: 6px;
+}
+.arch-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.arch-glimpse-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: #8ec3ff;
+}
+.arch-glimpse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+}
+.arch-glimpse-cta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #38bdf8;
+  transition: color 0.2s ease;
+}
+.project-arch-preview:hover .arch-glimpse-cta {
+  color: #bae6fd;
+}
+.arch-preview-svg {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
 .project-actions {
   display: flex;
   align-items: center;

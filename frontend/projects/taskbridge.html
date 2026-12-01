@@ -7,6 +7,7 @@
     <title>TaskBridge - AWS-Hosted Microservices Freelance Marketplace</title>
     <link rel="stylesheet" href="../css/projects.css">
     <link rel="stylesheet" href="../css/glass.css">
+    <link rel="stylesheet" href="../css/taskbridge-architecture.css?v=arch-2">
     <style>
         /* Keep the screenshot at its natural aspect ratio beside the overview. */
         .project-section-1 { align-items: flex-start; gap: 40px; }
@@ -69,6 +70,10 @@
                 <div class="project-image-section">
                     <img src="../assets/taskbridge.png" alt="TaskBridge Freelance Marketplace Screenshot" class="main-project-image">
                 </div>
+            </section>
+
+            <section class="project-section" aria-label="TaskBridge Deployment Architecture">
+                <div id="taskbridge-architecture-root"></div>
             </section>
 
             <section class="project-section">
@@ -147,6 +152,12 @@
 
         <footer class="project-footer"><p>&copy; 2026 Niduka Jayathunga. All rights reserved.</p></footer>
     </div>
+    <script type="module">
+        import { mountTaskBridgeArchitecture } from "../js/components/TaskBridgeArchitecture.js?v=arch-1";
+        import { initCustomCursor } from "../js/cursor.js?v=themed-arrow-1";
+        mountTaskBridgeArchitecture(document.getElementById("taskbridge-architecture-root"));
+        initCustomCursor();
+    </script>
 </body>
 
 </html>

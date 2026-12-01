@@ -61,7 +61,8 @@ const projectsData = [
     img: "./assets/taskbridge.png",
     link: "/projects/taskbridge.html",
     liveLink: "https://task-bridge-one.vercel.app/",
-    tech: ["Spring Boot", "Next.js", "Docker", "Kubernetes", "Kong", "Redis", "Jenkins"],
+    architectureLink: "/projects/taskbridge.html#deployment-architecture",
+    tech: ["Spring Boot", "Next.js", "Docker", "Kubernetes", "AWS", "Redis", "Jenkins"],
     category: "personal"
   },
   {

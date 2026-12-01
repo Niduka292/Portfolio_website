@@ -1,4 +1,4 @@
-import projectsData from "./projects-data.js?v=live-links-1";
+import projectsData from "./projects-data.js?v=arch-glimpse-2";
 import techStackData, { techCategories } from "./tech-stack-data.js?v=toolkit-5";
 
 const Projects = {
@@ -89,8 +89,78 @@ const Projects = {
             class="project-card"
             :class="{ 'volunteer-project-card': p.category === 'volunteer' }"
           >
-            <div class="project-image">
-              <img :src="p.img" :alt="p.title" loading="lazy">
+            <div class="project-image" :class="{ 'project-image--arch': p.architectureLink }">
+              <a
+                v-if="p.architectureLink"
+                :href="p.architectureLink"
+                class="project-arch-preview"
+                aria-label="Explore TaskBridge interactive deployment architecture"
+              >
+                <div class="arch-preview-bar">
+                  <span class="arch-glimpse-label">
+                    <span class="arch-glimpse-dot" aria-hidden="true"></span>
+                    Deployment Architecture
+                  </span>
+                  <span class="arch-glimpse-cta">Interactive ↗</span>
+                </div>
+                <svg class="arch-preview-svg" viewBox="0 0 320 142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Client / Vercel Box -->
+                  <rect x="6" y="4" width="308" height="30" rx="6" fill="rgba(22, 36, 58, 0.55)" stroke="rgba(56, 189, 248, 0.28)"/>
+                  <text x="14" y="13.5" fill="#6ca8eb" font-size="6.2" font-weight="700" letter-spacing="0.7">CLIENT · VERCEL</text>
+                  <rect x="116" y="10" width="84" height="18" rx="4" fill="#0d1726" stroke="rgba(161, 197, 240, 0.3)"/>
+                  <text x="158" y="21.5" text-anchor="middle" fill="#e6f2ff" font-size="7.5" font-weight="600">Browser</text>
+                  <path d="M200 19H218" stroke="#38bdf8" stroke-width="1.2"/>
+                  <path d="M215 16.5L219 19L215 21.5" stroke="#38bdf8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="220" y="10" width="86" height="18" rx="4" fill="#0d1726" stroke="rgba(56, 189, 248, 0.5)"/>
+                  <text x="263" y="21.5" text-anchor="middle" fill="#e6f2ff" font-size="7.5" font-weight="600">Next.js (Vercel)</text>
+
+                  <!-- HTTPS arrow down to EC2 -->
+                  <path d="M263 28V42C263 46 258 46 248 46H92C84 46 82 48 82 54" stroke="#38bdf8" stroke-width="1.25"/>
+                  <path d="M79.5 51.5L82 55.5L84.5 51.5" stroke="#38bdf8" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="150" y="39" width="44" height="13" rx="4" fill="#0b1320" stroke="rgba(56, 189, 248, 0.35)"/>
+                  <text x="172" y="47.8" text-anchor="middle" fill="#93c5fd" font-size="6.4" font-weight="600">HTTPS API</text>
+
+                  <!-- AWS EC2 Container -->
+                  <rect x="6" y="44" width="308" height="94" rx="8" fill="rgba(13, 21, 34, 0.72)" stroke="rgba(99, 149, 224, 0.28)"/>
+                  <text x="14" y="54" fill="#6b88ad" font-size="6.2" font-weight="700" letter-spacing="0.7">AWS EC2 · UBUNTU · DOCKER COMPOSE</text>
+
+                  <!-- Nginx -> Kong -->
+                  <rect x="24" y="60" width="116" height="18" rx="4.5" fill="#101c2e" stroke="rgba(74, 222, 128, 0.4)"/>
+                  <text x="82" y="71.5" text-anchor="middle" fill="#e6f2ff" font-size="7.4" font-weight="600">Nginx · TLS Proxy</text>
+                  <path d="M140 69H176" stroke="#38bdf8" stroke-width="1.25"/>
+                  <path d="M173 66.5L177 69L173 71.5" stroke="#38bdf8" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="178" y="60" width="118" height="18" rx="4.5" fill="#101c2e" stroke="rgba(56, 189, 248, 0.55)"/>
+                  <text x="237" y="71.5" text-anchor="middle" fill="#e6f2ff" font-size="7.4" font-weight="600">Kong API Gateway</text>
+
+                  <!-- Fan-out Kong -> 3 Microservices -->
+                  <path d="M237 78V84H60V90M160 84V90M260 84V90" stroke="rgba(96, 165, 250, 0.72)" stroke-width="1.15"/>
+
+                  <!-- 3 Microservices -->
+                  <rect x="18" y="90" width="84" height="17" rx="4" fill="#122136" stroke="rgba(74, 222, 128, 0.4)"/>
+                  <text x="60" y="101" text-anchor="middle" fill="#e2eeff" font-size="7" font-weight="600">User Service</text>
+
+                  <rect x="118" y="90" width="84" height="17" rx="4" fill="#132640" stroke="rgba(56, 189, 248, 0.55)"/>
+                  <text x="160" y="101" text-anchor="middle" fill="#f0f9ff" font-size="7" font-weight="600">Task Service</text>
+
+                  <rect x="218" y="90" width="84" height="17" rx="4" fill="#122136" stroke="rgba(74, 222, 128, 0.4)"/>
+                  <text x="260" y="101" text-anchor="middle" fill="#e2eeff" font-size="7" font-weight="600">Payment Svc</text>
+
+                  <!-- Connections to Data Layer -->
+                  <path d="M60 107V117M142 107V112H82V117M260 107V117" stroke="rgba(96, 165, 250, 0.65)" stroke-width="1.1"/>
+                  <path d="M168 107V117M188 117V112H238V107" stroke="#fb923c" stroke-width="1.15" stroke-dasharray="2.5 2"/>
+
+                  <!-- Data Layer: PG Core, Redis, PG Pay -->
+                  <rect x="18" y="117" width="88" height="15" rx="3.5" fill="#0e1a2c" stroke="rgba(129, 140, 248, 0.48)"/>
+                  <text x="62" y="127" text-anchor="middle" fill="#c7d8f0" font-size="6.6" font-weight="600">PostgreSQL Core</text>
+
+                  <rect x="122" y="117" width="76" height="15" rx="3.5" fill="#1b1521" stroke="rgba(251, 146, 60, 0.55)"/>
+                  <text x="160" y="127" text-anchor="middle" fill="#fdba74" font-size="6.6" font-weight="600">Redis Events</text>
+
+                  <rect x="214" y="117" width="88" height="15" rx="3.5" fill="#0e1a2c" stroke="rgba(129, 140, 248, 0.48)"/>
+                  <text x="258" y="127" text-anchor="middle" fill="#c7d8f0" font-size="6.6" font-weight="600">PostgreSQL Pay</text>
+                </svg>
+              </a>
+              <img v-else :src="p.img" :alt="p.title" loading="lazy">
             </div>
 
             <div class="project-text">
