@@ -949,7 +949,7 @@ input::placeholder,textarea::placeholder{
     animation:none!important;
     transition:none!important
   }
-  .project-card:hover,.certificate-card:hover,.buttons-line-2 a:hover{
+  .project-card:hover,.certificate-card:hover,.academic-card:hover,.volunteer-card:hover,.buttons-line-2 a:hover{
     transform:none
   }
 }

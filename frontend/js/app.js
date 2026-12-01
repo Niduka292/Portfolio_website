@@ -4,7 +4,7 @@ import Footer from "./components/Footer.js"
 import Contact from "./components/Contact.js?v=clean-cards-1"
 import About from "./components/About.js?v=clean-cards-1"
 import Projects from "./components/Projects.js?v=clean-cards-1"
-import Volunteer from "./components/Volunteer.js?v=clean-cards-1"
+import Volunteer from "./components/Volunteer.js?v=volunteer-codexia-1"
 import Certifications from "./components/Certifications.js?v=clean-cards-1"
 import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";
 import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
