@@ -7,6 +7,7 @@ import Projects from "./components/Projects.js?v=arch-glimpse-3"
 import Volunteer from "./components/Volunteer.js?v=volunteer-codexia-1"
 import Certifications from "./components/Certifications.js?v=clean-cards-1"
 import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";
+import { initScrollToTop } from "./scroll-top.js?v=scroll-top-1";
 import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
 
 const PortfolioApp = {
@@ -39,6 +40,7 @@ const PortfolioApp = {
     `,
     mounted() {
         this.cleanupCursor = initCustomCursor();
+        this.cleanupScrollTop = initScrollToTop();
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         this.revealObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
@@ -53,6 +55,7 @@ const PortfolioApp = {
     beforeUnmount() {
         this.revealObserver?.disconnect();
         this.cleanupCursor?.();
+        this.cleanupScrollTop?.();
     },
     methods:{
         scrollToSection(id){
