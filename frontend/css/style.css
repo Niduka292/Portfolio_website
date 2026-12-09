@@ -131,13 +131,6 @@ main>section{
   align-items:center;
   position:relative
 }
-.about-me:before{
-  content:'';
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:radial-gradient(ellipse at 75% 40%,#278ef512,transparent 60%)
-}
 h1{
   margin:0 0 24px;
   font-size:clamp(46px,5.7vw,76px);
