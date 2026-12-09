@@ -9,5 +9,5 @@ export default [
     { title: 'Getting Started with Cisco Packet Tracer', issuer: 'Cisco Networking Academy', url: 'https://drive.google.com/file/d/11I8XeFwPf0lD4GEHduGj-vouMsqfcFQA/view' },
     { title: 'Networking Basics', issuer: 'Cisco Networking Academy', url: 'https://www.credly.com/badges/666d679c-1131-4f62-bbbe-d11b16129517/public_url' },
     { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', url: 'https://www.credly.com/badges/3d954317-8c49-47e0-93ef-8283f5b924b8/public_url' },
-
+    { title: 'Certificate of Completion – Python and Data Science Workshop Series', issuer: 'PyData Sri Lanka', url: 'https://drive.google.com/file/d/1g_0GRBr_984slQLvn0HWSoUQQYWDSA53/view?usp=drive_link'},
 ];

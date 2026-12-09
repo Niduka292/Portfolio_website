@@ -5,7 +5,8 @@ export default {
         certifications,
         issuerLogos: {
             'AWS Academy': './assets/aws-academy-logo.png',
-            'Cisco Networking Academy': './assets/cisco-networking-academy-logo.jpg'
+            'Cisco Networking Academy': './assets/cisco-networking-academy-logo.jpg',
+            'PyData Sri Lanka': './assets/pydata-sl.jpg'
         }
     }),
     template: `
