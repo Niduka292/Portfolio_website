@@ -402,48 +402,19 @@
 
 @media (max-width: 700px) {
   .about-me > .pc-root {
-    width: min(100%, 340px);
+    width: min(100%, 305px);
+  }
+
+  .pc-body {
+    padding: 8px;
+    gap: 8px;
   }
 
   .pc-footer {
-    gap: 8px;
-    padding: 6px 4px 6px;
+    gap: 7px;
+    padding: 4px 2px 4px;
   }
 
-  .pc-avatar {
-    width: 34px;
-    height: 34px;
-  }
-
-  .pc-handle {
-    font-size: 14.5px;
-  }
-
-  .pc-status {
-    gap: 6px;
-    font-size: 12.5px;
-    letter-spacing: -0.015em;
-  }
-
-  .pc-status::before {
-    width: 6.5px;
-    height: 6.5px;
-  }
-
-  .pc-contact {
-    height: 34px;
-    padding: 0 11px;
-    gap: 5px;
-    font-size: 12.5px;
-  }
-
-  .pc-contact svg {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (max-width: 370px) {
   .pc-avatar {
     width: 30px;
     height: 30px;
@@ -454,6 +425,44 @@
   }
 
   .pc-status {
-    font-size: 11.5px;
+    gap: 5px;
+    font-size: 12px;
+    letter-spacing: -0.015em;
+  }
+
+  .pc-status::before {
+    width: 6px;
+    height: 6px;
+  }
+
+  .pc-contact {
+    height: 31px;
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .pc-contact svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 370px) {
+  .about-me > .pc-root {
+    width: min(100%, 288px);
+  }
+
+  .pc-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pc-handle {
+    font-size: 13px;
+  }
+
+  .pc-status {
+    font-size: 11px;
   }
 }
