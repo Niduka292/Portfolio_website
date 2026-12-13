@@ -937,8 +937,8 @@ input::placeholder,textarea::placeholder{
     gap:48px
   }
   h1{
-    font-size:clamp(43px,10vw,68px);
-    letter-spacing:-2px
+    font-size:clamp(48px,14.5vw,72px);
+    letter-spacing:-2.2px
   }
   .demo-vid{
     max-width:480px;

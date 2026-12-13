@@ -1,9 +1,15 @@
+import ProfileCard from './ProfileCard.js?v=profile-card-5';
+
 const Header = {
+  components: { ProfileCard },
   data: () => ({ menuOpen: false }),
   methods: {
     closeMenu(restoreFocus = false) {
       this.menuOpen = false;
       if (restoreFocus) this.$refs.menuToggle.focus();
+    },
+    scrollToContact() {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     }
   },
   template: `
@@ -35,16 +41,8 @@ const Header = {
           </h1>
           <p class="role-text">Computer Science Undergraduate</p>
           <div class="buttons-line-1">
-
             <a class="a-button-projects" href="#projects">
               <span>View My Work</span>
-              </a>
-            <a class="a-button-contact" href="#contact">
-              <span>Get In Touch</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
-
-                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
-              </svg>
             </a>
             <a href="/CV.pdf" class="a-button-cv" download="Niduka Jayathunga - CV.pdf">
                 <span class="cv-button">
@@ -56,22 +54,27 @@ const Header = {
                 </span>
             </a>
           </div>
-          <div class="buttons-line-2">
-            <a class="a-button-linkedin" href="https://linkedin.com/in/niduka-jayathunga">
-              <img src="./assets/linkedin-logo.png" alt="LinkedIn"/>
-            </a>
-            <a class="a-button-github" href="https://github.com/Niduka292">
-              <img src="./assets/github-logo.png" alt="GitHub"/>
-            </a>
-            <a class="a-button-insta" href="https://www.instagram.com/niduka_065_">
-              <img src="./assets/insta-logo.png" alt="Instagram"/>
-            </a>
-          </div>
         </div>
-        <div class="profile-pic hero-profile">
-          <img src="./assets/profile-pic.webp" alt="Niduka Jayathunga" fetchpriority="high">
-          <span class="work-status"><span class="work-status-dot" aria-hidden="true"></span>Open to work</span>
-        </div>
+        <ProfileCard
+          handle="Niduka292"
+          status="Open to collaborations"
+          status-color="#4ade80"
+          contact-text="Contact"
+          avatar-url="./assets/profile-pic.webp"
+          avatar-alt="Niduka Jayathunga"
+          mini-avatar-url="./assets/profile-pic.webp"
+          :holo="0"
+          :glare="0"
+          :tilt-strength="12"
+          :parallax="8"
+          :radius="16"
+          :enable-tilt="true"
+          :intro="true"
+          :show-user-info="true"
+          :enable-mobile-tilt="false"
+          theme="dark"
+          @contact-click="scrollToContact"
+        />
       </div>
 
     </header>
