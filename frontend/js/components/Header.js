@@ -1,4 +1,4 @@
-import ProfileCard from './ProfileCard.js?v=profile-card-5';
+import ProfileCard from './ProfileCard.js?v=profile-card-9';
 
 const Header = {
   components: { ProfileCard },
@@ -57,6 +57,7 @@ const Header = {
         </div>
         <ProfileCard
           handle="Niduka292"
+          location="Colombo, LK"
           status="Open to collaborations"
           status-color="#4ade80"
           contact-text="Contact"
