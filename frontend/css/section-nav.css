@@ -1,0 +1,102 @@
+/* Fixed right-side section navigation rail */
+.section-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.section-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.section-nav-item:focus-visible {
+  outline: none;
+}
+
+.section-nav-item:focus-visible .section-nav-bar {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+.section-nav-bar {
+  display: block;
+  width: 14px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(161, 168, 181, 0.36);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.section-nav-item:hover .section-nav-bar,
+.section-nav-item:focus-visible .section-nav-bar {
+  width: 22px;
+  background: rgba(121, 186, 255, 0.85);
+}
+
+.section-nav-item.is-active .section-nav-bar {
+  width: 28px;
+  height: 4px;
+  background: linear-gradient(90deg, #278ef5, #38bdf8);
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.78),
+    0 0 22px rgba(39, 142, 245, 0.42);
+}
+
+.section-nav-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(10, 15, 24, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #79baff;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    0 0 12px rgba(39, 142, 245, 0.16);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease;
+}
+
+.section-nav-item.is-active .section-nav-label {
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #38bdf8;
+}
+
+.section-nav-item:hover .section-nav-label,
+.section-nav-item:focus-visible .section-nav-label,
+.section-nav-item.is-flashed .section-nav-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 900px) {
+  .section-nav {
+    display: none;
+  }
+}

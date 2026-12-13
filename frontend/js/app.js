@@ -6,6 +6,7 @@ import About from "./components/About.js?v=clean-cards-1"
 import Projects from "./components/Projects.js?v=arch-glimpse-3"
 import Volunteer from "./components/Volunteer.js?v=volunteer-codexia-1"
 import Certifications from "./components/Certifications.js?v=clean-cards-1"
+import SectionNav from "./components/SectionNav.js?v=section-nav-2"
 import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";
 import { initScrollToTop } from "./scroll-top.js?v=scroll-top-1";
 import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
@@ -17,11 +18,12 @@ const PortfolioApp = {
         }
     },
     components:{
-        Header, Footer, About, Contact, Projects, Volunteer, Certifications, Academic
+        Header, Footer, About, Contact, Projects, Volunteer, Certifications, Academic, SectionNav
     },
     template:`
         <div>
             <a class="skip-link" href="#about">Skip to content</a>
+            <SectionNav/>
             <Header/>
             <main>
                 <section id="about">
