@@ -1,7 +1,8 @@
 import ProfileCard from './ProfileCard.js?v=profile-card-9';
+import SpecularButton from './SpecularButton.js?v=sb-1';
 
 const Header = {
-  components: { ProfileCard },
+  components: { ProfileCard, SpecularButton },
   data: () => ({ menuOpen: false }),
   methods: {
     closeMenu(restoreFocus = false) {
@@ -44,15 +45,35 @@ const Header = {
             <a class="a-button-projects" href="#projects">
               <span>View My Work</span>
             </a>
-            <a href="/CV.pdf" class="a-button-cv" download="Niduka Jayathunga - CV.pdf">
-                <span class="cv-button">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-arrow-down" viewBox="0 0 16 16">
-                    <path d="M8.5 6.5a.5.5 0 0 0-1 0v3.793L6.354 9.146a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 10.293z"/>
-                    <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>
-                  </svg>
-                  <span> Download CV</span>
-                </span>
-            </a>
+            <SpecularButton
+              tag="a"
+              href="/CV.pdf"
+              download="Niduka Jayathunga - CV.pdf"
+              class="a-button-cv"
+              size="custom"
+              :radius="8"
+              tint="#278ef5"
+              :tint-opacity="0.06"
+              text-color="#f4f5f7"
+              line-color="#60b8ff"
+              base-color="#27507a"
+              :intensity="1"
+              :idle-intensity="0.35"
+              :shine-size="10"
+              :shine-fade="34"
+              :thickness="1.2"
+              :glow="1"
+              :follow-mouse="true"
+              :proximity="250"
+            >
+              <span class="cv-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-arrow-down" viewBox="0 0 16 16">
+                  <path d="M8.5 6.5a.5.5 0 0 0-1 0v3.793L6.354 9.146a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 10.293z"/>
+                  <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>
+                </svg>
+                <span> Download CV</span>
+              </span>
+            </SpecularButton>
           </div>
         </div>
         <ProfileCard

@@ -1,0 +1,102 @@
+/* SpecularButton — WebGL2 specular rim & glow button */
+.sb-btn {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border: 0;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--sb-text-color);
+  border-radius: var(--sb-radius);
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), rgba(10, 16, 26, 0.72));
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55), 0 0 22px -12px rgba(39, 142, 245, 0.35);
+  -webkit-backdrop-filter: blur(var(--sb-blur));
+  backdrop-filter: blur(var(--sb-blur));
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), background 200ms ease, box-shadow 200ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sb-btn:hover {
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100% + 6%), rgba(14, 24, 40, 0.82));
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.6), 0 0 28px -10px rgba(56, 189, 248, 0.45);
+  color: var(--sb-text-color);
+}
+
+.sb-btn:active {
+  transform: scale(0.97);
+}
+
+.sb-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--sb-text-color) 55%, transparent);
+  outline-offset: 3px;
+}
+
+.sb-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.sb-btn:disabled:active {
+  transform: scale(1);
+}
+
+.sb-btn--sm {
+  padding: 10px 20px;
+  font-size: 0.875rem;
+}
+
+.sb-btn--md {
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.sb-btn--lg {
+  padding: 18px 38px;
+  font-size: 1.125rem;
+}
+
+.sb-canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: -24px;
+  z-index: 1;
+  display: block;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+}
+
+.sb-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+/* Hero Download CV button sizing override (matches View My Work height) */
+.sb-btn.a-button-cv {
+  border: 0;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sb-text-color);
+  border-radius: var(--sb-radius);
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), rgba(10, 16, 26, 0.72));
+}
+
+.sb-btn.a-button-cv:hover {
+  border: 0;
+  background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100% + 6%), rgba(14, 24, 40, 0.82));
+  color: var(--sb-text-color);
+}

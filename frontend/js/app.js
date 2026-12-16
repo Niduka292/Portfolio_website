@@ -1,5 +1,5 @@
 import Academic from "./components/Academic.js?v=academic-logo-2"
-import Header from "./components/Header.js?v=navbar-logo-2"
+import Header from "./components/Header.js?v=sb-2"
 import Footer from "./components/Footer.js"
 import Contact from "./components/Contact.js?v=clean-cards-1"
 import About from "./components/About.js?v=clean-cards-1"
