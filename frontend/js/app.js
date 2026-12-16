@@ -3,12 +3,13 @@ import Header from "./components/Header.js?v=navbar-logo-2"
 import Footer from "./components/Footer.js"
 import Contact from "./components/Contact.js?v=clean-cards-1"
 import About from "./components/About.js?v=clean-cards-1"
-import Projects from "./components/Projects.js?v=arch-glimpse-3"
+import Projects from "./components/Projects.js?v=rubber-segment-1"
 import Volunteer from "./components/Volunteer.js?v=volunteer-codexia-1"
 import Certifications from "./components/Certifications.js?v=clean-cards-1"
 import SectionNav from "./components/SectionNav.js?v=section-nav-2"
 import { initCustomCursor } from "./cursor.js?v=themed-arrow-1";
 import { initScrollToTop } from "./scroll-top.js?v=scroll-top-1";
+import { initPageAnimatedContent } from "./animated-content.js?v=ac-1";
 import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
 
 const PortfolioApp = {
@@ -43,19 +44,20 @@ const PortfolioApp = {
     mounted() {
         this.cleanupCursor = initCustomCursor();
         this.cleanupScrollTop = initScrollToTop();
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        this.revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.animate([{opacity: 0, transform: 'translateY(18px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 550, easing: 'ease-out'});
-                    this.revealObserver.unobserve(entry.target);
-                }
+        this.$nextTick(() => {
+            this.cleanupAnimatedContent = initPageAnimatedContent({
+                distance: 100,
+                direction: 'vertical',
+                duration: 0.8,
+                ease: 'power3.out',
+                blur: 0,
+                stagger: 0.08,
+                threshold: 0.1
             });
-        }, {threshold: 0.08});
-        document.querySelectorAll('main > section, .project-card, .tech-stack').forEach(el => this.revealObserver.observe(el));
+        });
     },
     beforeUnmount() {
-        this.revealObserver?.disconnect();
+        this.cleanupAnimatedContent?.();
         this.cleanupCursor?.();
         this.cleanupScrollTop?.();
     },

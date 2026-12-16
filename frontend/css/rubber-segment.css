@@ -1,0 +1,125 @@
+/* RubberSegment — Elastic spring segmented control */
+.rs-track {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  padding: var(--rs-inset);
+  border-radius: var(--rs-radius);
+  background: var(--rs-track);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.rs-track[data-equal] {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.rs-track[data-held] {
+  cursor: grabbing;
+}
+
+.rs-track[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.rs-item,
+.rs-overlay-item {
+  display: inline-flex;
+  height: calc(var(--rs-h) - var(--rs-inset) * 2);
+  min-width: var(--rs-min);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0 min(var(--rs-pad), max(6px, calc(5vw - 7px)));
+  letter-spacing: -0.015em;
+  border-radius: var(--rs-thumb-radius);
+  font-family: inherit;
+  font-size: var(--rs-font);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  outline: none;
+  transition: opacity 160ms ease, transform 160ms var(--rs-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-item,
+  .rs-overlay-item {
+    transition: opacity 160ms ease;
+  }
+}
+
+.rs-item {
+  cursor: pointer;
+  color: var(--rs-ink);
+  opacity: 0.7;
+}
+
+.rs-item[aria-checked="true"] {
+  cursor: default;
+}
+
+.rs-track[data-draggable] .rs-item[aria-checked="true"] {
+  cursor: grab;
+}
+
+.rs-track[data-held] .rs-item,
+.rs-track[data-held] .rs-item[aria-checked="true"] {
+  cursor: grabbing;
+}
+
+.rs-item[data-pressed] {
+  transform: scale(0.96);
+}
+
+.rs-item:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--rs-thumb) 50%, transparent);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rs-item[aria-checked="false"]:hover {
+    opacity: 0.9;
+  }
+}
+
+.rs-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: var(--rs-inset);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  background: var(--rs-thumb);
+  color: var(--rs-ink-active);
+  will-change: clip-path;
+}
+
+.rs-track[data-equal] .rs-overlay {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.rs-overlay-item {
+  cursor: default;
+  color: inherit;
+}
+
+@media (max-width: 520px) {
+  .projects-toggle-wrapper .rs-track {
+    width: 100%;
+    display: grid;
+  }
+}

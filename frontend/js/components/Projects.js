@@ -1,10 +1,16 @@
 import projectsData from "./projects-data.js?v=arch-glimpse-2";
 import techStackData, { techCategories } from "./tech-stack-data.js?v=toolkit-5";
+import RubberSegment from "./RubberSegment.js?v=rubber-segment-1";
 
 const Projects = {
+  components: { RubberSegment },
   data() {
     return {
       activeTab: "personal",
+      projectTabs: [
+        { value: "personal", label: "Personal & Academic" },
+        { value: "volunteer", label: "Volunteered (Events)" }
+      ],
       projects: projectsData,
       techGroups: techCategories.map(category => ({
         ...category,
@@ -58,26 +64,27 @@ const Projects = {
 
         <!-- Segmented Toggle Switch for Categories -->
         <div class="projects-toggle-wrapper">
-          <div class="projects-toggle-switch" role="tablist" aria-label="Project categories">
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeTab === 'personal'"
-              :class="['toggle-switch-btn', { active: activeTab === 'personal' }]"
-              @click="setTab('personal')"
-            >
-              <span>Personal & Academic</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeTab === 'volunteer'"
-              :class="['toggle-switch-btn', { active: activeTab === 'volunteer' }]"
-              @click="setTab('volunteer')"
-            >
-              <span>Volunteered (Events)</span>
-            </button>
-          </div>
+          <RubberSegment
+            :items="projectTabs"
+            :value="activeTab"
+            default-value="personal"
+            aria-label="Project categories"
+            track-color="#1c1c1e"
+            thumb-color="#fafafa"
+            text-color="#fafafa"
+            active-text-color="#18181b"
+            size="md"
+            :radius="13"
+            :inset="4"
+            :equal-slots="true"
+            :stretch="100"
+            :squash="3"
+            :speed="1"
+            :glide="75"
+            :draggable="true"
+            :disabled="false"
+            @change="setTab"
+          />
           <p class="tab-description-text">{{ tabDescription }}</p>
         </div>
 
