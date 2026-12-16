@@ -47,7 +47,7 @@ const Header = {
             </a>
             <SpecularButton
               tag="a"
-              href="/CV.pdf"
+              href="/niduka-jayathunga-CV.pdf"
               download="Niduka Jayathunga - CV.pdf"
               class="a-button-cv"
               size="custom"
