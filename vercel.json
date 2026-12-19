@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/api/contact", "destination": "/api/contact" },
-    { "source": "/(.*)", "destination": "/frontend/$1" }
+    { "source": "/api/admin/analytics", "destination": "/api/admin/analytics" },
+    { "source": "/admin", "destination": "/frontend/admin.html" },
+    { "source": "/admin/", "destination": "/frontend/admin.html" },
+    { "source": "/((?!api/|_vercel/).*)", "destination": "/frontend/$1" }
   ]
 }

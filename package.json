@@ -2,7 +2,11 @@
   "name": "portfolio",
   "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "test": "node --test tests/contact.test.js tests/admin-analytics.test.js"
+  },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "dotenv": "^16.0.3",
     "nodemailer": "^9.0.3"
   }

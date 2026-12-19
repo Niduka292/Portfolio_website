@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#08090b"/>
+    <meta name="robots" content="noindex, nofollow, noarchive"/>
+    <title>Admin Analytics - Niduka Jayathunga</title>
+    <link rel="icon" href="/favicon.ico?v=1" sizes="any"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=1"/>
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64x64.png?v=1"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=1"/>
+    <link rel="stylesheet" href="/css/style.css?v=navbar-logo-2"/>
+    <link rel="stylesheet" href="/css/admin.css?v=admin-1"/>
+</head>
+<body class="admin-body">
+    <div id="admin-root" class="admin-shell">
+        <!-- Boot / Checking Session State -->
+        <div id="boot-screen" class="admin-center-stage">
+            <div class="glass-panel boot-card">
+                <div class="spinner" aria-hidden="true"></div>
+                <p class="boot-label">Verifying admin session…</p>
+            </div>
+        </div>
+
+        <!-- Password Login Gate -->
+        <section id="login-screen" class="admin-center-stage" hidden aria-labelledby="login-heading">
+            <div class="glass-panel login-card">
+                <a href="/" class="back-pill">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                    </svg>
+                    Back to Portfolio
+                </a>
+
+                <div class="lock-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+
+                <h1 id="login-heading" class="login-title">Vercel Analytics Admin</h1>
+                <p class="login-subtitle">Enter your admin password to unlock real-time traffic insights.</p>
+
+                <div id="login-alert" class="alert-banner alert-error" role="alert" hidden></div>
+
+                <form id="login-form" class="login-form" novalidate>
+                    <label for="admin-password" class="field-label">Admin Password</label>
+                    <div class="password-input-wrap">
+                        <input
+                            id="admin-password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Enter ADMIN_PASSWORD"
+                            required
+                        />
+                        <button type="button" id="toggle-password-btn" class="icon-btn" aria-label="Show password">
+                            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit" id="login-submit-btn" class="primary-btn">
+                        <span id="login-submit-text">Unlock Dashboard</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Authenticated Analytics Dashboard -->
+        <div id="dashboard-screen" class="dashboard-container" hidden>
+            <header class="dashboard-header glass-panel">
+                <div class="header-left">
+                    <a href="/" class="back-pill">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                        </svg>
+                        Portfolio
+                    </a>
+                    <div class="title-block">
+                        <div class="title-row">
+                            <h1>Web Analytics</h1>
+                            <span id="status-pill" class="status-pill status-live">
+                                <span class="status-dot"></span>
+                                <span id="status-pill-text">Vercel Live</span>
+                            </span>
+                        </div>
+                        <p id="meta-subtitle" class="meta-subtitle">Protected admin telemetry endpoint</p>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <div class="range-group" role="group" aria-label="Time range">
+                        <button type="button" class="range-btn" data-range="24h">24h</button>
+                        <button type="button" class="range-btn active" data-range="7d">7d</button>
+                        <button type="button" class="range-btn" data-range="30d">30d</button>
+                        <button type="button" class="range-btn" data-range="90d">90d</button>
+                    </div>
+
+                    <button type="button" id="refresh-btn" class="secondary-btn" title="Refresh metrics">
+                        <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+
+                    <a
+                        id="vercel-external-link"
+                        href="https://vercel.com/dashboard"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="secondary-btn"
+                    >
+                        <span>Vercel Console</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+
+                    <button type="button" id="logout-btn" class="secondary-btn danger-btn">
+                        Sign Out
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Error Banner -->
+            <div id="dashboard-alert" class="alert-banner alert-error" role="alert" hidden></div>
+
+            <!-- Setup Card when VERCEL_TOKEN is not yet configured -->
+            <section id="setup-panel" class="glass-panel setup-card" hidden>
+                <div class="setup-header">
+                    <div class="setup-icon" aria-hidden="true">▲</div>
+                    <div>
+                        <h2>Connect Vercel Web Analytics API</h2>
+                        <p id="setup-msg">Add a Vercel Access Token to stream live metrics into this dashboard.</p>
+                    </div>
+                </div>
+                <ol class="setup-steps">
+                    <li>
+                        Enable <strong>Web Analytics</strong> on your project in the
+                        <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel Dashboard</a>
+                        and deploy once so visitor events start recording.
+                    </li>
+                    <li>
+                        Create an access token at
+                        <a href="https://vercel.com/account/tokens" target="_blank" rel="noopener noreferrer">vercel.com/account/tokens</a>
+                        scoped to your account or team.
+                    </li>
+                    <li>
+                        Set the following server environment variables in Vercel (<strong>Settings → Environment Variables</strong>) or local <code>.env</code>:
+                        <pre class="code-snippet">ADMIN_PASSWORD=your-strong-password
+VERCEL_TOKEN=your-vercel-access-token
+VERCEL_PROJECT_ID=prj_...
+VERCEL_TEAM_ID=team_...</pre>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Main Metrics Content -->
+            <main id="analytics-content" class="analytics-main">
+                <section class="kpi-grid" aria-label="Summary metrics">
+                    <article class="glass-panel kpi-card">
+                        <span class="kpi-label">Unique Visitors</span>
+                        <strong id="kpi-visitors" class="kpi-value">—</strong>
+                        <span id="kpi-range-note" class="kpi-sub">Last 7 Days</span>
+                    </article>
+
+                    <article class="glass-panel kpi-card">
+                        <span class="kpi-label">Total Pageviews</span>
+                        <strong id="kpi-pageviews" class="kpi-value">—</strong>
+                        <span class="kpi-sub">Tracked public views</span>
+                    </article>
+
+                    <article class="glass-panel kpi-card">
+                        <span class="kpi-label">Views / Visitor</span>
+                        <strong id="kpi-ratio" class="kpi-value">—</strong>
+                        <span class="kpi-sub">Engagement depth</span>
+                    </article>
+
+                    <article class="glass-panel kpi-card">
+                        <span class="kpi-label">Peak Traffic</span>
+                        <strong id="kpi-peak" class="kpi-value">—</strong>
+                        <span id="kpi-peak-time" class="kpi-sub">Highest interval</span>
+                    </article>
+                </section>
+
+                <!-- Time-Series Chart -->
+                <section class="glass-panel chart-card" aria-labelledby="chart-heading">
+                    <div class="chart-header">
+                        <div>
+                            <h2 id="chart-heading">Traffic Overview</h2>
+                            <p id="chart-subtitle" class="chart-subtitle">Visitors &amp; pageviews over time</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-swatch swatch-visitors"></span>
+                                Visitors
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-swatch swatch-pageviews"></span>
+                                Pageviews
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="chart-stage" class="chart-stage">
+                        <svg id="traffic-svg" class="traffic-svg" viewBox="0 0 920 280" preserveAspectRatio="none" role="img" aria-label="Traffic chart"></svg>
+                        <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+                        <div id="chart-empty" class="chart-empty" hidden>
+                            No recorded visits in this time window yet.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dimension Breakdowns -->
+                <section class="breakdown-grid" aria-label="Traffic breakdowns">
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Top Pages</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-pages" class="breakdown-list"></div>
+                    </article>
+
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Referrers</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-referrers" class="breakdown-list"></div>
+                    </article>
+
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Countries</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-countries" class="breakdown-list"></div>
+                    </article>
+
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Devices</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-devices" class="breakdown-list"></div>
+                    </article>
+
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Browsers</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-browsers" class="breakdown-list"></div>
+                    </article>
+
+                    <article class="glass-panel breakdown-card">
+                        <div class="breakdown-head">
+                            <h3>Operating Systems</h3>
+                            <span>Visitors</span>
+                        </div>
+                        <div id="list-os" class="breakdown-list"></div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="/js/admin.js?v=admin-1"></script>
+</body>
+</html>
